@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RitualRoastAIServices",
+      "Effect": "Allow",
+      "Action": [
+        "rekognition:DetectLabels",
+        "rekognition:DetectText",
+        "polly:SynthesizeSpeech",
+        "polly:DescribeVoices",
+        "transcribe:StartTranscriptionJob",
+        "transcribe:GetTranscriptionJob",
+        "transcribe:ListTranscriptionJobs",
+        "comprehend:DetectSentiment",
+        "comprehend:BatchDetectSentiment",
+        "comprehend:DetectKeyPhrases",
+        "comprehend:DetectEntities"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": { "aws:RequestedRegion": "eu-west-2" }
+      }
+    },
+    {
+      "Sid": "RitualRoastBedrockInRegionModels",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:eu-west-2::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:eu-west-2::foundation-model/anthropic.claude-opus-5-5"
+      ]
+    },
+    {
+      "Sid": "RitualRoastLabBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::YOUR-BUCKET-NAME",
+        "arn:aws:s3:::YOUR-BUCKET-NAME/*"
+      ]
+    }
+  ]
+}
